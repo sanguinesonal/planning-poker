@@ -3,16 +3,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Planning Poker</title>
-<link rel="stylesheet" href="style.css">
-<header><strong><i>♠</i> Planning Poker</strong><button id="copy" hidden>Copy invite link</button></header>
+<link rel="stylesheet" href="style.css?v=3">
+<header><strong><i>♠</i> Planning Poker</strong><button id="copy" hidden>＋ Invite players</button></header>
 <main>
 <section id="felt">
 <div id="seats"></div>
 <form>
-<div class="suits">♠ ♥ ♦ ♣</div>
-<h1>Start a table</h1>
+<div class="fan" aria-hidden="true"><b>3</b><b>5</b><b>8</b></div>
+<h1>Start a new game</h1>
 <input required maxlength="24" pattern=".*\S.*" placeholder="Your name" aria-label="Your name" autocomplete="given-name">
-<button id="start">Start game</button>
+<button id="start">Create table →</button>
 <small>Keep this tab open while you host.</small>
 </form>
 <article hidden>
@@ -23,8 +23,9 @@
 </article>
 </section>
 <p role="status"></p>
-<footer hidden>Choose your card<div id="deck"></div></footer>
+<footer hidden><label>Choose your card</label><div id="results"></div><div id="deck"></div></footer>
 </main>
 <script src="peerjs.min.js"></script>
-<script src="game.js?v=2"></script>
+<script src="game.js?v=3"></script>
 </html>
+

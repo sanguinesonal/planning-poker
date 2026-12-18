@@ -83,7 +83,7 @@ $('#copy').onclick = async () => {
   try {
     await navigator.clipboard.writeText(url)
     $('#copy').textContent = 'Link copied!'
-    setTimeout(()=>$('#copy').textContent='Copy invite link',1800)
+    setTimeout(()=>$('#copy').textContent='＋ Invite players',1800)
   } catch { prompt('Copy this invite link', url) }
 }
 $('#action').onclick = () => {
@@ -135,7 +135,7 @@ function draw(next) {
   $('#note').textContent = host ? (seats.length === 1 ? 'Copy the link to invite your team.' : '') :
     revealed ? 'Waiting for the next round' : 'The host reveals the cards.'
   $('#seats').replaceChildren()
-  const curve = x => Math.sign(x)*Math.pow(Math.abs(x),.77)
+  const curve = x => Math.sign(x)*Math.pow(Math.abs(x),.48)
   seats.forEach((p,i)=>{
     const a = 2*Math.PI*i/seats.length
     const seat = document.createElement('div')
@@ -144,12 +144,42 @@ function draw(next) {
     seat.style.top = 50+49*curve(Math.cos(a))+'%'
     const face = document.createElement('b'), name = document.createElement('span')
     if (p.voted && !revealed) face.className = 'back'
-    else face.textContent = p.value || '–'
-    name.textContent = p.name+(i===0?' ★':'')
+    if (p.value) {
+      face.textContent = p.value
+      face.className = 'shown'
+    }
+    name.textContent = p.name+(p.id===peer.id?' (you)':'')+(i===0?' ★':'')
     name.title = p.name+(i===0?' (host)':'')
     seat.append(face,name)
     $('#seats').append(seat)
   })
+  $('#deck').hidden = revealed
+  $('footer label').textContent = revealed ? 'Voting results' : 'Choose your card'
+  const results = $('#results')
+  results.replaceChildren()
+  if (revealed) {
+    const votes = seats.filter(p=>p.voted).map(p=>p.value)
+    const numbers = votes.map(Number).filter(Number.isFinite)
+    for (const card of cards) {
+      const total = votes.filter(v=>v===card).length
+      if (!total) continue
+      const group = document.createElement('div')
+      const bar = document.createElement('i')
+      bar.style.height = 60*total/votes.length+'px'
+      const value = document.createElement('b')
+      value.textContent = card
+      group.append(total+' vote'+(total===1?'':'s'),bar,value)
+      results.append(group)
+    }
+    results.style.alignItems = 'end'
+    if (numbers.length) {
+      const avg = document.createElement('div')
+      const value = document.createElement('b')
+      value.textContent = +(numbers.reduce((a,b)=>a+b,0)/numbers.length).toFixed(1)
+      avg.append('Average',value)
+      results.append(avg)
+    }
+  }
   highlight()
 }
 window.addEventListener('pagehide',()=>peer?.destroy())
