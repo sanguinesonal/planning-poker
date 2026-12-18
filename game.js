@@ -1,6 +1,6 @@
 const $ = selector => document.querySelector(selector)
 const room = location.hash.slice(1), host = !room
-const cards = ['0','½','1','2','3','5','8','13','21','34','?','☕']
+const cards = ['1','3','5','8','13','21','☕']
 const players = new Map()
 let peer, link, state, selected, timer, failed = false
 let round = 1, revealed = false
