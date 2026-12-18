@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planning Poker</title>
+<link rel="stylesheet" href="style.css">
+<header><strong><i>♠</i> Planning Poker</strong><button id="copy" hidden>Copy invite link</button></header>
+<main>
+<section id="felt">
+<div id="seats"></div>
+<form>
+<div class="suits">♠ ♥ ♦ ♣</div>
+<h1>Start a table</h1>
+<input required maxlength="24" pattern=".*\S.*" placeholder="Your name" aria-label="Your name" autocomplete="given-name">
+<button id="start">Start game</button>
+<small>Keep this tab open while you host.</small>
+</form>
+<article hidden>
+<div id="round"></div>
+<h2 aria-live="polite"></h2>
+<button id="action" hidden></button>
+<small id="note"></small>
+</article>
+</section>
+<p role="status"></p>
+<footer hidden>Choose your card<div id="deck"></div></footer>
+</main>
+<script src="peerjs.min.js"></script>
+<script src="game.js"></script>
+</html>
